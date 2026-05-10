@@ -5,14 +5,23 @@
   "scripts": {
     "dev": "concurrently \"npm run sass:watch\" \"npm run bs\"",
     "sass:watch": "sass --watch --style=expanded --source-map scss/style.scss:style.css",
-    "build": "sass --style=compressed --no-source-map scss/style.scss:style.css",
+    "build": "sass --style=compressed --no-source-map scss/style.scss:style.css && postcss style.css --replace --no-map",
     "bs": "browser-sync start --config bs-config.js",
     "audit": "lighthouse http://augusta-air-balance-company-llc.local --output=json --output=html --output-path=lighthouse-report --chrome-flags=\"--headless=new --no-sandbox\""
   },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 major versions",
+    "Firefox ESR",
+    "not dead"
+  ],
   "devDependencies": {
+    "autoprefixer": "^10.5.0",
     "browser-sync": "^3.0.3",
     "concurrently": "^9.1.2",
     "lighthouse": "^13.3.0",
+    "postcss": "^8.5.14",
+    "postcss-cli": "^11.0.1",
     "sass": "^1.86.3"
   }
 }

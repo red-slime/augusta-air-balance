@@ -29,6 +29,11 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
     display: block;
     max-width: 100%;
   }
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid #060a71;
+    outline-offset: 2px;
+  }
 }
 @layer base {
   body {
@@ -45,9 +50,11 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
   }
 }
 @layer theme {
-  html {
-    scroll-behavior: smooth;
-    overflow-anchor: auto;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: smooth;
+      overflow-anchor: auto;
+    }
   }
   /* Utilities */
   .overlay {
@@ -71,14 +78,21 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
     position: relative;
     transition: padding-top 0.3s ease, padding-bottom 0.3s ease;
   }
-  @media (max-width: 599px) {
+  @media (prefers-reduced-motion: reduce) {
+    header .header-padding {
+      transition: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) and (max-width: 599px) {
     header .header-padding {
       padding: 6px 24px 6px 6px !important;
     }
   }
-  header .header-padding.is-scrolled {
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
+  @media (prefers-reduced-motion: reduce) {
+    header .header-padding.is-scrolled {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
   }
   header .wp-block-site-logo {
     min-width: 180px;
@@ -98,6 +112,11 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
     width: 100%;
     max-width: 363px;
     transition: max-width 0.3s ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    header .wp-block-site-logo .custom-logo {
+      transition: none;
+    }
   }
   header .wp-block-site-logo .custom-logo.is-scrolled {
     max-width: 230px !important;

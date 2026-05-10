@@ -23,12 +23,6 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 @use "wp-overrides";
 
 @layer theme {
-	@media (prefers-reduced-motion: reduce) {
-		html {
-			scroll-behavior: smooth;
-			overflow-anchor: auto;
-		}
-	}
 	/* Utilities */
 	.overlay {
 		position: absolute !important;
@@ -42,8 +36,11 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 		isolation: auto;
 	}
 
-	/* Header */
-	// on scroll reduce .custom-link-logo to 230px width, and reduce .header-padding top and bottom to 10px.
+	html {
+		scroll-behavior: smooth;
+		overflow-anchor: auto;
+	}
+
 	header {
 		position: sticky;
 		top: 0;
@@ -55,17 +52,14 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 			transition:
 				padding-top 0.3s ease,
 				padding-bottom 0.3s ease;
-			@media (prefers-reduced-motion: reduce) {
-				transition: none;
 
-				@media (max-width: 599px) {
-					padding: 6px 24px 6px 6px !important;
-				}
+			@media (max-width: 599px) {
+				padding: 6px 24px 6px 6px !important;
+			}
 
-				&.is-scrolled {
-					padding-top: 0 !important;
-					padding-bottom: 0 !important;
-				}
+			&.is-scrolled {
+				padding-top: 0 !important;
+				padding-bottom: 0 !important;
 			}
 		}
 		.wp-block-site-logo {
@@ -83,9 +77,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 				width: 100%;
 				max-width: 363px;
 				transition: max-width 0.3s ease;
-				@media (prefers-reduced-motion: reduce) {
-					transition: none;
-				}
+
 				&.is-scrolled {
 					max-width: 230px !important;
 				}

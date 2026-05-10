@@ -1,0 +1,21 @@
+// Inside @layer base so @layer theme always wins over it,
+// while still beating the lower-priority @layer wordpress.
+
+@layer base {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	* {
+		margin: 0;
+		padding: 0;
+	}
+
+	img,
+	svg {
+		display: block;
+		max-width: 100%;
+	}
+}

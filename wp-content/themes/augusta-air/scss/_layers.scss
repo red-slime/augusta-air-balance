@@ -1,0 +1,3 @@
+// Cascade layer order — lowest → highest priority among layers.
+// Unlayered rules always beat every layer, regardless of specificity.
+@layer wordpress, base, theme;

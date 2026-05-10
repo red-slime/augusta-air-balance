@@ -1,0 +1,20 @@
+// Unlayered WP compatibility overrides.
+//
+// WHY THIS FILE EXISTS:
+// WordPress uses !important in layout rules (e.g. .is-layout-constrained).
+// Putting WP styles in @layer wordpress makes those !important declarations
+// the highest-priority !important in the author cascade — they beat @layer theme,
+// @layer base, and even unlayered normal declarations.
+//
+// The only escape: unlayered !important, which the spec guarantees beats all
+// layered !important regardless of layer order.
+//
+// Use this file sparingly — only for properties WP marks !important.
+
+// .is-layout-constrained centres constrained children with margin: auto !important.
+// Override per element type as needed.
+// .is-layout-constrained > :where(h1, h2, h3, h4, h5, h6) {
+// 	margin-inline: 0 !important;
+// 	margin-left: 0 !important;
+// 	margin-right: 0 !important;
+// }

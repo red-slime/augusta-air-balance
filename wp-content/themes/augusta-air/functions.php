@@ -3,11 +3,22 @@
 add_action( 'after_setup_theme', 'augusta_air_setup' );
 add_action( 'wp_enqueue_scripts', 'augusta_air_enqueue_styles' );
 add_action( 'wp_enqueue_scripts', 'augusta_air_enqueue_fonts' );
+add_action( 'wp_enqueue_scripts', 'augusta_air_enqueue_scripts' );
 
 function augusta_air_setup() {
 	add_theme_support( 'editor-styles' );
 	add_editor_style( 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700;1,800&display=swap' );
 	add_editor_style( 'style.css' );
+}
+
+function augusta_air_enqueue_scripts() {
+	wp_enqueue_script(
+		'augusta-air-header-scroll',
+		get_stylesheet_directory_uri() . '/assets/js/header-scroll.js',
+		[],
+		filemtime( get_stylesheet_directory() . '/assets/js/header-scroll.js' ),
+		true
+	);
 }
 
 function augusta_air_enqueue_styles() {

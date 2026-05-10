@@ -25,6 +25,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 @layer theme {
 	html {
 		scroll-behavior: smooth;
+		overflow-anchor: auto;
 	}
 	/* Utilities */
 	.overlay {
@@ -49,19 +50,38 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 
 		.header-padding {
 			position: relative;
+			transition:
+				padding-top 0.3s ease,
+				padding-bottom 0.3s ease;
 
 			@media (max-width: 599px) {
 				padding: 6px 24px 6px 6px !important;
 			}
+
+			&.is-scrolled {
+				padding-top: 0 !important;
+				padding-bottom: 0 !important;
+			}
 		}
 		.wp-block-site-logo {
 			min-width: 180px;
+
 			@media (max-width: 850px) {
 				flex-grow: 0 !important;
 				flex-shrink: 1;
 			}
 			@media (max-width: 431px) {
 				width: 180px !important;
+			}
+
+			.custom-logo {
+				width: 100%;
+				max-width: 363px;
+				transition: max-width 0.3s ease;
+
+				&.is-scrolled {
+					max-width: 230px !important;
+				}
 			}
 		}
 
@@ -102,6 +122,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 				}
 			}
 		}
+
 		.contact-button a {
 			background-color: $yellow;
 			color: $blue;
@@ -238,15 +259,17 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 				grid-template-columns: repeat(2, 1fr) !important;
 			}
 
-			@media (max-width: 480px) {
-				grid-template-columns: 1fr !important;
-			}
-
 			img {
 				max-width: 100%;
 				height: auto;
 				object-fit: contain;
 				opacity: 0.5;
+
+				&[alt="U.S. Army Garrison - Fort Gordon"] {
+					@media (max-width: 520px) {
+						width: 120px;
+					}
+				}
 			}
 		}
 	}
@@ -470,6 +493,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 
 	footer {
 		.footer-row {
+			height: 554px;
 			display: flex;
 			justify-content: flex-start;
 			align-items: flex-start;
@@ -478,8 +502,13 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 				padding: 60px 20px !important;
 			}
 			.footer-group-left {
+				display: flex;
+				flex-direction: column;
 				width: 50%;
 				min-width: 300px;
+				// justify-content: flex-start;
+				align-self: flex-start;
+				height: 100%;
 
 				@media (max-width: 599px) {
 					width: 100%;
@@ -505,6 +534,10 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 
 				a {
 					text-decoration: none;
+				}
+
+				.rights-reserved {
+					margin-top: auto !important;
 				}
 			}
 

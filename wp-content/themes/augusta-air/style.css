@@ -47,6 +47,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 @layer theme {
   html {
     scroll-behavior: smooth;
+    overflow-anchor: auto;
   }
   /* Utilities */
   .overlay {
@@ -68,11 +69,16 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
   }
   header .header-padding {
     position: relative;
+    transition: padding-top 0.3s ease, padding-bottom 0.3s ease;
   }
   @media (max-width: 599px) {
     header .header-padding {
       padding: 6px 24px 6px 6px !important;
     }
+  }
+  header .header-padding.is-scrolled {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
   }
   header .wp-block-site-logo {
     min-width: 180px;
@@ -87,6 +93,14 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
     header .wp-block-site-logo {
       width: 180px !important;
     }
+  }
+  header .wp-block-site-logo .custom-logo {
+    width: 100%;
+    max-width: 363px;
+    transition: max-width 0.3s ease;
+  }
+  header .wp-block-site-logo .custom-logo.is-scrolled {
+    max-width: 230px !important;
   }
   header nav {
     min-width: fit-content;
@@ -237,16 +251,16 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
       grid-template-columns: repeat(2, 1fr) !important;
     }
   }
-  @media (max-width: 480px) {
-    .clients .clients-grid {
-      grid-template-columns: 1fr !important;
-    }
-  }
   .clients .clients-grid img {
     max-width: 100%;
     height: auto;
     object-fit: contain;
     opacity: 0.5;
+  }
+  @media (max-width: 520px) {
+    .clients .clients-grid img[alt="U.S. Army Garrison - Fort Gordon"] {
+      width: 120px;
+    }
   }
   .testimonials {
     position: relative;
@@ -455,6 +469,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
     color: #060A71;
   }
   footer .footer-row {
+    height: 554px;
     display: flex;
     justify-content: flex-start;
     align-items: flex-start;
@@ -466,8 +481,12 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
     }
   }
   footer .footer-row .footer-group-left {
+    display: flex;
+    flex-direction: column;
     width: 50%;
     min-width: 300px;
+    align-self: flex-start;
+    height: 100%;
   }
   @media (max-width: 599px) {
     footer .footer-row .footer-group-left {
@@ -494,6 +513,9 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
   }
   footer .footer-row .footer-group-left a {
     text-decoration: none;
+  }
+  footer .footer-row .footer-group-left .rights-reserved {
+    margin-top: auto !important;
   }
   footer .footer-row .footer-group-right {
     display: flex;

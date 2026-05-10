@@ -23,6 +23,9 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 @use "wp-overrides";
 
 @layer theme {
+	html {
+		scroll-behavior: smooth;
+	}
 	/* Utilities */
 	.overlay {
 		position: absolute !important;
@@ -112,7 +115,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 
 			&:hover {
 				background: $blue;
-				color: white !important;
+				color: $white !important;
 			}
 		}
 	}
@@ -175,7 +178,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 	}
 
 	.services {
-		@media (max-width: 1440px) {
+		@media (max-width: $bp-2xl) {
 			padding: 0 20px;
 		}
 		.services-group {
@@ -188,7 +191,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 				gap: 20px;
 				width: 100%;
 
-				@media (max-width: 768px) {
+				@media (max-width: $bp-md) {
 					flex-direction: column;
 				}
 				.service-group {
@@ -203,7 +206,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 					padding: clamp(2rem, 5.5vw, 4rem) clamp(1rem, 2.5vw, 1.25rem);
 					text-wrap: balance;
 
-					@media (max-width: 768px) {
+					@media (max-width: $bp-md) {
 						width: 100%;
 						flex-basis: auto;
 					}
@@ -231,7 +234,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 			padding: 20px;
 			max-width: 1062px;
 
-			@media (max-width: 768px) {
+			@media (max-width: $bp-md) {
 				grid-template-columns: repeat(2, 1fr) !important;
 			}
 
@@ -339,7 +342,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 					}
 
 					.project-grid-row-group-stack {
-						border: 1px #d6d6d6 solid;
+						border: 1px $border-grey solid;
 						border-radius: 8px;
 						padding: 24px 20px;
 						display: flex;
@@ -363,6 +366,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 		}
 	}
 
+	// About Us, about-us
 	.image-content-section {
 		padding: clamp(3rem, 7.5vw, 6rem) 20px;
 		.image-content-group {
@@ -373,7 +377,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 
 				display: none;
 
-				@media (max-width: 768px) {
+				@media (max-width: $bp-md) {
 					display: inline-block;
 				}
 			}
@@ -382,7 +386,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 				display: flex;
 				gap: 48px;
 
-				@media (max-width: 768px) {
+				@media (max-width: $bp-md) {
 					height: 320px;
 				}
 
@@ -391,7 +395,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 					position: relative;
 					overflow: hidden;
 
-					@media (max-width: 768px) {
+					@media (max-width: $bp-md) {
 						width: 100%;
 						height: 100%;
 						margin-bottom: 0 !important;
@@ -405,7 +409,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 						height: 100% !important;
 						object-position: bottom bottom;
 
-						@media (max-width: 768px) {
+						@media (max-width: $bp-md) {
 						}
 					}
 				}
@@ -417,7 +421,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 					width: 55%;
 					text-wrap: balance;
 
-					@media (max-width: 768px) {
+					@media (max-width: $bp-md) {
 						width: 100%;
 						height: 100%;
 						position: absolute;
@@ -427,11 +431,11 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 					h2 {
 						font-size: clamp(2rem, 3.33vw, 3rem);
 
-						@media (max-width: 768px) {
+						@media (max-width: $bp-md) {
 							position: absolute;
 							bottom: 20px;
 							right: 0;
-							background: white;
+							background: $white;
 							box-shadow: -2px 2px 12px #22222240;
 							padding: 8px 32px 9px 12px;
 							font-size: clamp(2rem, 5.33vw, 3rem);
@@ -444,7 +448,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 							font-size: clamp(1rem, 2.6vw, 1.625rem);
 						}
 
-						@media (max-width: 768px) {
+						@media (max-width: $bp-md) {
 							display: none;
 						}
 					}
@@ -457,6 +461,9 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
 			}
 			p {
 				font-size: clamp(1rem, 1.39vw, 1.25rem);
+				a:hover {
+					color: $blue;
+				}
 			}
 		}
 	}

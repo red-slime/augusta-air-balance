@@ -45,6 +45,9 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
   }
 }
 @layer theme {
+  html {
+    scroll-behavior: smooth;
+  }
   /* Utilities */
   .overlay {
     position: absolute !important;
@@ -123,7 +126,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
   }
   header .contact-button a:hover {
     background: #060A71;
-    color: white !important;
+    color: #FFFFFF !important;
   }
   .hero {
     position: relative;
@@ -336,7 +339,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
     }
   }
   .projects .projects-group .project-grid .project-grid-row .project-grid-row-group-stack {
-    border: 1px #d6d6d6 solid;
+    border: 1px #D6D6D6 solid;
     border-radius: 8px;
     padding: 24px 20px;
     display: flex;
@@ -421,7 +424,7 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
       position: absolute;
       bottom: 20px;
       right: 0;
-      background: white;
+      background: #FFFFFF;
       box-shadow: -2px 2px 12px rgba(34, 34, 34, 0.2509803922);
       padding: 8px 32px 9px 12px;
       font-size: clamp(2rem, 5.33vw, 3rem);
@@ -447,6 +450,9 @@ Tags: full-site-editing, block-patterns, custom-colors, custom-logo
   }
   .image-content-section .image-content-group p {
     font-size: clamp(1rem, 1.39vw, 1.25rem);
+  }
+  .image-content-section .image-content-group p a:hover {
+    color: #060A71;
   }
   footer .footer-row {
     display: flex;

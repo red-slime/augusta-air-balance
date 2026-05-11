@@ -1,98 +1,380 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta name="viewport" content="width=device-width" />
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<meta name="robots" content="noindex,nofollow" />
-	<title>WordPress &#8250; ReadMe</title>
-	<link rel="stylesheet" href="wp-admin/css/install.css?ver=20100228" type="text/css" />
+	<title>Augusta Air Balance — Developer README</title>
+	<style>
+		*, *::before, *::after { box-sizing: border-box; }
+		* { margin: 0; padding: 0; }
+
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+			font-size: 16px;
+			line-height: 1.7;
+			color: #1a1a1a;
+			background: #f7f7f7;
+			padding: 48px 20px 80px;
+		}
+
+		.wrap {
+			max-width: 860px;
+			margin-inline: auto;
+		}
+
+		header {
+			border-bottom: 3px solid #060A71;
+			padding-bottom: 24px;
+			margin-bottom: 48px;
+		}
+
+		header h1 {
+			font-size: 2rem;
+			color: #060A71;
+			letter-spacing: -0.5px;
+		}
+
+		header p {
+			color: #555;
+			margin-top: 6px;
+		}
+
+		h2 {
+			font-size: 1.25rem;
+			font-weight: 700;
+			color: #060A71;
+			margin-top: 48px;
+			margin-bottom: 12px;
+			padding-bottom: 6px;
+			border-bottom: 1px solid #D6D6D6;
+		}
+
+		h3 {
+			font-size: 1rem;
+			font-weight: 700;
+			margin-top: 24px;
+			margin-bottom: 6px;
+		}
+
+		p { margin-top: 12px; }
+
+		p:first-of-type { margin-top: 0; }
+
+		ul, ol {
+			margin-top: 10px;
+			padding-left: 1.5rem;
+		}
+
+		li { margin-top: 4px; }
+
+		code {
+			font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+			font-size: 0.875em;
+			background: #eaeaea;
+			border-radius: 4px;
+			padding: 2px 6px;
+		}
+
+		pre {
+			background: #1a1a1a;
+			color: #e8e8e8;
+			border-radius: 6px;
+			padding: 20px 24px;
+			overflow-x: auto;
+			margin-top: 12px;
+		}
+
+		pre code {
+			background: none;
+			padding: 0;
+			font-size: 0.9em;
+			color: inherit;
+		}
+
+		.badge {
+			display: inline-block;
+			background: #060A71;
+			color: #fff;
+			font-size: 0.75rem;
+			font-weight: 700;
+			padding: 2px 10px;
+			border-radius: 20px;
+			margin-right: 6px;
+			vertical-align: middle;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			margin-top: 12px;
+			font-size: 0.9375rem;
+		}
+
+		th {
+			text-align: left;
+			background: #060A71;
+			color: #fff;
+			padding: 8px 14px;
+		}
+
+		td {
+			padding: 8px 14px;
+			border-bottom: 1px solid #D6D6D6;
+		}
+
+		tr:nth-child(even) td { background: #f0f0f0; }
+
+		.note {
+			background: #fffbe6;
+			border-left: 4px solid #FCFB06;
+			padding: 12px 16px;
+			margin-top: 16px;
+			border-radius: 0 4px 4px 0;
+			font-size: 0.9375rem;
+		}
+	</style>
 </head>
 <body>
-<h1 id="logo">
-	<a href="https://wordpress.org/"><img alt="WordPress" src="wp-admin/images/wordpress-logo.png" /></a>
-</h1>
-<p style="text-align: center">Semantic Personal Publishing Platform</p>
+<div class="wrap">
 
-<h2>First Things First</h2>
-<p>Welcome. WordPress is a very special project to me. Every developer and contributor adds something unique to the mix, and together we create something beautiful that I am proud to be a part of. Thousands of hours have gone into WordPress, and we are dedicated to making it better every day. Thank you for making it part of your world.</p>
-<p style="text-align: right">&#8212; Matt Mullenweg</p>
+<header>
+	<h1>Augusta Air Balance Company LLC</h1>
+	<p>Developer reference for the custom WordPress block theme. Last updated May 2026.</p>
+</header>
 
-<h2>Installation: Famous 5-minute install</h2>
-<ol>
-	<li>Unzip the package in an empty directory and upload everything.</li>
-	<li>Open <span class="file"><a href="wp-admin/install.php">wp-admin/install.php</a></span> in your browser. It will take you through the process to set up a <code>wp-config.php</code> file with your database connection details.
-		<ol>
-			<li>If for some reason this does not work, do not worry. It may not work on all web hosts. Open up <code>wp-config-sample.php</code> with a text editor like WordPad or similar and fill in your database connection details.</li>
-			<li>Save the file as <code>wp-config.php</code> and upload it.</li>
-			<li>Open <span class="file"><a href="wp-admin/install.php">wp-admin/install.php</a></span> in your browser.</li>
-		</ol>
-	</li>
-	<li>Once the configuration file is set up, the installer will set up the tables needed for your site. If there is an error, double check your <code>wp-config.php</code> file, and try again. If it fails again, please go to the <a href="https://wordpress.org/support/forums/">WordPress support forums</a> with as much data as you can gather.</li>
-	<li><strong>If you did not enter a password, note the password given to you.</strong> If you did not provide a username, it will be <code>admin</code>.</li>
-	<li>The installer should then send you to the <a href="wp-login.php">login page</a>. Sign in with the username and password you chose during the installation. If a password was generated for you, you can then click on &#8220;Profile&#8221; to change the password.</li>
-</ol>
+<!-- ─────────────────────────────────────────── STACK -->
+<h2>Stack</h2>
 
-<h2>Updating</h2>
-<h3>Using the Automatic Updater</h3>
-<ol>
-	<li>Open <span class="file"><a href="wp-admin/update-core.php">wp-admin/update-core.php</a></span> in your browser and follow the instructions.</li>
-	<li>You wanted more, perhaps? That&#8217;s it!</li>
-</ol>
+<table>
+	<tr><th>Layer</th><th>Technology</th><th>Version / Notes</th></tr>
+	<tr><td>CMS</td><td>WordPress</td><td>6.7+ — Full Site Editing (FSE) block theme</td></tr>
+	<tr><td>Theme</td><td>Custom block theme</td><td><code>augusta-air</code> — no parent theme</td></tr>
+	<tr><td>Local dev</td><td>Local by Flywheel</td><td>Site URL: <code>http://augusta-air-balance-company-llc.local</code></td></tr>
+	<tr><td>CSS preprocessor</td><td>Dart Sass</td><td><code>^1.86</code> — via npm</td></tr>
+	<tr><td>Dev server</td><td>BrowserSync</td><td><code>^3.0</code> — proxies Local's built-in server</td></tr>
+	<tr><td>Task runner</td><td>concurrently</td><td>Runs Sass watch + BrowserSync in parallel</td></tr>
+	<tr><td>CSS post-processor</td><td>PostCSS + Autoprefixer</td><td><code>^8.5</code> / <code>^10.5</code> — vendor prefixes injected at build time</td></tr>
+	<tr><td>Audit</td><td>Lighthouse CLI</td><td><code>^13.3</code> — audits local URL via headless Chrome</td></tr>
+	<tr><td>Node</td><td>Node.js</td><td><code>v24.13.0</code></td></tr>
+	<tr><td>npm</td><td>npm</td><td><code>11.6.2</code></td></tr>
+</table>
 
-<h3>Updating Manually</h3>
-<ol>
-	<li>Before you update anything, make sure you have backup copies of any files you may have modified such as <code>index.php</code>.</li>
-	<li>Delete your old WordPress files, saving ones you&#8217;ve modified.</li>
-	<li>Upload the new files.</li>
-	<li>Point your browser to <span class="file"><a href="wp-admin/upgrade.php">/wp-admin/upgrade.php</a>.</span></li>
-</ol>
+<!-- ─────────────────────────────────────────── LOCAL DEV SETUP -->
+<h2>Local Development Setup</h2>
 
-<h2>Migrating from other systems</h2>
-<p>WordPress can <a href="https://developer.wordpress.org/advanced-administration/wordpress/import/">import from a number of systems</a>. First you need to get WordPress installed and working as described above, before using <a href="wp-admin/import.php">our import tools</a>.</p>
+<p>The site runs inside <strong>Local by Flywheel</strong>. Open Local, start the <em>Augusta Air Balance Company LLC</em> site, then work out of:</p>
 
-<h2>System Requirements</h2>
+<pre><code>app/public/wp-content/themes/augusta-air/</code></pre>
+
+<p>All npm commands must be run from that theme directory.</p>
+
+<pre><code>cd path/to/app/public/wp-content/themes/augusta-air
+npm install</code></pre>
+
+<!-- ─────────────────────────────────────────── NPM COMMANDS -->
+<h2>npm Scripts</h2>
+
+<table>
+	<tr><th>Command</th><th>What it does</th></tr>
+	<tr><td><code>npm run dev</code></td><td>Starts Sass in watch mode + BrowserSync simultaneously. Use this while developing.</td></tr>
+	<tr><td><code>npm run build</code></td><td>Compiles SCSS to minified <code>style.css</code>, then runs PostCSS/Autoprefixer over it in-place. Run before committing or deploying.</td></tr>
+	<tr><td><code>npm run sass:watch</code></td><td>Sass watch only (expanded output + source map). Called internally by <code>dev</code>.</td></tr>
+	<tr><td><code>npm run bs</code></td><td>BrowserSync only. Called internally by <code>dev</code>.</td></tr>
+	<tr><td><code>npm run audit</code></td><td>Runs a Lighthouse audit against the local URL and writes <code>lighthouse-report.json</code> and <code>lighthouse-report.html</code> to the theme directory.</td></tr>
+</table>
+
+<div class="note">
+	BrowserSync proxies <code>http://augusta-air-balance-company-llc.local</code> and watches <code>style.css</code>, <code>theme.json</code>, all template/part HTML files, and all PHP files. Changes reload the browser automatically.
+</div>
+
+<!-- ─────────────────────────────────────────── SCSS ARCHITECTURE -->
+<h2>SCSS Architecture</h2>
+
+<p>All source files live in <code>scss/</code>. The entry point is <code>scss/style.scss</code>, which compiles to <code>style.css</code> in the theme root. Never edit <code>style.css</code> directly.</p>
+
+<h3>File map</h3>
+
+<table>
+	<tr><th>File</th><th>Purpose</th></tr>
+	<tr><td><code>scss/style.scss</code></td><td>Entry point. Controls compiled output order via <code>@use</code> sequence. Contains all component/layout styles inside <code>@layer theme</code>.</td></tr>
+	<tr><td><code>scss/_variables.scss</code></td><td>Design tokens: colors, font weights, spacing scale, breakpoints.</td></tr>
+	<tr><td><code>scss/_layers.scss</code></td><td>Declares the cascade layer order: <code>@layer wordpress, base, theme;</code> — this line must compile before any layer content, which is why it's <code>@use</code>d first.</td></tr>
+	<tr><td><code>scss/_reset.scss</code></td><td>Box-sizing, margin/padding reset, <code>focus-visible</code> styles — compiled inside <code>@layer base</code>.</td></tr>
+	<tr><td><code>scss/_base.scss</code></td><td>Global element defaults (font smoothing, transitions on <code>a</code> and buttons) — compiled inside <code>@layer base</code>.</td></tr>
+	<tr><td><code>scss/_wp-overrides.scss</code></td><td>Unlayered <code>!important</code> rules that override WordPress's own <code>!important</code> margin rules on headings inside constrained layouts.</td></tr>
+</table>
+
+<h3>CSS Cascade Layers</h3>
+
+<p>The theme uses <strong>CSS Cascade Layers</strong> to control style priority without specificity hacks:</p>
+
+<pre><code>@layer wordpress, base, theme;
+/*  lowest priority ──────────────── highest priority  */</code></pre>
+
 <ul>
-	<li><a href="https://www.php.net/">PHP</a> version <strong>7.2.24</strong> or greater.</li>
-	<li><a href="https://www.mysql.com/">MySQL</a> version <strong>5.5.5</strong> or greater.</li>
+	<li><strong><code>@layer wordpress</code></strong> — WordPress block library styles and <code>theme.json</code> global styles are forced into this layer via PHP (see <code>functions.php</code>). They lose to everything above.</li>
+	<li><strong><code>@layer base</code></strong> — the CSS reset and element defaults.</li>
+	<li><strong><code>@layer theme</code></strong> — all component styles in <code>style.scss</code>. Wins over WordPress styles by default.</li>
+	<li><strong>Unlayered</strong> (<code>_wp-overrides.scss</code>) — sits outside all layers. Its <code>!important</code> declarations beat WordPress's own <code>!important</code> rules, which is the only reliable way to override WP's constrained-layout heading margins.</li>
 </ul>
 
-<h3>Recommendations</h3>
+<h3>Variables</h3>
+
+<p>Import variables with <code>@use "variables" as *;</code> at the top of <code>style.scss</code>. Key tokens:</p>
+
+<pre><code>// Colors
+$blue: #060A71;       $yellow: #FCFB06;
+$dark-grey: #868686;  $grey: #C9C9C9;
+$light-grey: #F7F7F7; $border-grey: #D6D6D6;
+$white: #FFFFFF;
+
+// Breakpoints
+$bp-sm: 640px;  $bp-md: 768px;  $bp-lg: 1024px;
+$bp-xl: 1280px; $bp-2xl: 1440px;</code></pre>
+
+<!-- ─────────────────────────────────────────── POSTCSS -->
+<h2>PostCSS &amp; Autoprefixer</h2>
+
+<p>After Sass compiles <code>style.css</code>, <code>npm run build</code> pipes it through PostCSS with Autoprefixer, which injects vendor prefixes (<code>-webkit-</code>, etc.) based on the configured browserslist. The processed file replaces <code>style.css</code> in-place with no source map.</p>
+
+<h3>Config files</h3>
+
+<table>
+	<tr><th>File</th><th>Purpose</th></tr>
+	<tr><td><code>postcss.config.js</code></td><td>Registers Autoprefixer as the PostCSS plugin. Read automatically by <code>postcss-cli</code>.</td></tr>
+	<tr><td><code>package.json → browserslist</code></td><td>Defines the browser targets Autoprefixer prefixes against. Read automatically by all browserslist-aware tools.</td></tr>
+</table>
+
+<h3>Browserslist</h3>
+
+<pre><code>"browserslist": [
+  "&gt; 0.5%",
+  "last 2 major versions",
+  "Firefox ESR",
+  "not dead"
+]</code></pre>
+
+<p>Covers browsers with more than 0.5% global usage, the last two major releases of each browser, and Firefox Extended Support Release. Truly dead browsers (no official support or updates) are excluded. To preview exactly which browsers are targeted, run <code>npx browserslist</code> from the theme directory.</p>
+
+<h3>Build pipeline order</h3>
+
+<pre><code>scss/style.scss  →  [Sass]  →  style.css  →  [PostCSS/Autoprefixer]  →  style.css (final)</code></pre>
+
+<div class="note">
+	Autoprefixer does <strong>not</strong> run during <code>npm run dev</code>. Development uses modern browsers that don't require prefixes, so skipping it keeps the watch loop fast. Always run <code>npm run build</code> before deploying.
+</div>
+
+<!-- ─────────────────────────────────────────── HEADER SCROLL -->
+<h2>Header Scroll Behavior</h2>
+
+<p>When the user scrolls past the top of the page, an <code>is-scrolled</code> class is toggled onto two elements: <code>.header-padding</code> and <code>.custom-logo</code>. The SCSS in <code>style.scss</code> transitions the logo width and header padding at that class change.</p>
+
+<p>The script is enqueued from <code>functions.php</code> and lives at:</p>
+
+<pre><code>assets/js/header-scroll.js</code></pre>
+
+<pre><code>(function () {
+    const selectors = [".header-padding", ".custom-logo"];
+
+    const elements = selectors.flatMap((sel) =>
+        Array.from(document.querySelectorAll(sel))
+    );
+
+    if (!elements.length) return;
+
+    function update() {
+        const scrolled = window.scrollY > 0;
+        elements.forEach((el) => el.classList.toggle("is-scrolled", scrolled));
+    }
+
+    window.addEventListener("scroll", update, { passive: true });
+    update(); // run once on load in case page is already scrolled
+})();</code></pre>
+
+<p>The corresponding SCSS (inside <code>@layer theme</code>) uses <code>transition</code> on the logo and <code>@media (prefers-reduced-motion: reduce)</code> guards so the animation is skipped for users who have opted out of motion:</p>
+
+<pre><code>.custom-logo {
+    transition: max-width 0.3s ease;
+    @media (prefers-reduced-motion: reduce) {
+        &amp;.is-scrolled { max-width: 230px !important; }
+    }
+}</code></pre>
+
+<!-- ─────────────────────────────────────────── CUSTOM PHP -->
+<h2>Custom PHP (functions.php)</h2>
+
+<p>All custom PHP lives in <code>functions.php</code>. Below is a summary of every hook and what it does.</p>
+
+<h3>Asset enqueuing</h3>
 <ul>
-	<li><a href="https://www.php.net/">PHP</a> version <strong>8.3</strong> or greater.</li>
-	<li><a href="https://www.mysql.com/">MySQL</a> version <strong>8.0</strong> or greater OR <a href="https://mariadb.org/">MariaDB</a> version <strong>10.6</strong> or greater.</li>
-	<li>The <a href="https://httpd.apache.org/docs/2.2/mod/mod_rewrite.html">mod_rewrite</a> Apache module.</li>
-	<li><a href="https://wordpress.org/news/2016/12/moving-toward-ssl/">HTTPS</a> support.</li>
-	<li>A link to <a href="https://wordpress.org/">wordpress.org</a> on your site.</li>
+	<li><code>augusta_air_enqueue_styles()</code> — enqueues the compiled <code>style.css</code>. Uses <code>filemtime()</code> as the version string so browsers bust the cache on every file change.</li>
+	<li><code>augusta_air_enqueue_fonts()</code> — enqueues Montserrat from Google Fonts on the frontend.</li>
+	<li><code>augusta_air_enqueue_scripts()</code> — enqueues <code>header-scroll.js</code> in the footer with no dependencies.</li>
+	<li><code>augusta_air_setup()</code> — calls <code>add_editor_style()</code> with both the Google Fonts URL and <code>style.css</code> so the block editor canvas mirrors the frontend visuals.</li>
+	<li><code>augusta_air_enqueue_editor_scripts()</code> — enqueues the two block editor JS extensions (see below) via the <code>enqueue_block_editor_assets</code> hook.</li>
 </ul>
 
-<h2>Online Resources</h2>
-<p>If you have any questions that are not addressed in this document, please take advantage of WordPress&#8217; numerous online resources:</p>
-<dl>
-	<dt><a href="https://wordpress.org/documentation/">HelpHub</a></dt>
-		<dd>HelpHub is the encyclopedia of all things WordPress. It is the most comprehensive source of information for WordPress available.</dd>
-	<dt><a href="https://wordpress.org/news/">The WordPress Blog</a></dt>
-		<dd>This is where you&#8217;ll find the latest updates and news related to WordPress. Recent WordPress news appears in your administrative dashboard by default.</dd>
-	<dt><a href="https://planet.wordpress.org/">WordPress Planet</a></dt>
-		<dd>The WordPress Planet is a news aggregator that brings together posts from WordPress blogs around the web.</dd>
-	<dt><a href="https://wordpress.org/support/forums/">WordPress Support Forums</a></dt>
-		<dd>If you&#8217;ve looked everywhere and still cannot find an answer, the support forums are very active and have a large community ready to help. To help them help you be sure to use a descriptive thread title and describe your question in as much detail as possible.</dd>
-	<dt><a href="https://make.wordpress.org/support/handbook/appendix/other-support-locations/introduction-to-irc/">WordPress <abbr>IRC</abbr> (Internet Relay Chat) Channel</a></dt>
-		<dd>There is an online chat channel that is used for discussion among people who use WordPress and occasionally support topics. The above wiki page should point you in the right direction. (<a href="https://web.libera.chat/#wordpress">irc.libera.chat #wordpress</a>)</dd>
-</dl>
-
-<h2>Final Notes</h2>
+<h3>CSS Cascade Layer wiring</h3>
 <ul>
-	<li>If you have any suggestions, ideas, or comments, or if you (gasp!) found a bug, join us in the <a href="https://wordpress.org/support/forums/">Support Forums</a>.</li>
-	<li>WordPress has a robust plugin <abbr>API</abbr> (Application Programming Interface) that makes extending the code easy. If you are a developer interested in utilizing this, see the <a href="https://developer.wordpress.org/plugins/">Plugin Developer Handbook</a>. You shouldn&#8217;t modify any of the core code.</li>
+	<li><code>augusta_air_layer_wp_styles()</code> — hooks <code>style_loader_tag</code>. Converts the <code>&lt;link&gt;</code> tags for <code>wp-block-library</code> and <code>wp-block-library-theme</code> into <code>&lt;style&gt;@import url('...') layer(wordpress);&lt;/style&gt;</code>, putting all WP block styles into the lowest-priority cascade layer.</li>
+	<li><code>augusta_air_layer_global_styles()</code> — hooks <code>wp_enqueue_scripts</code> at priority 999 (after WP's priority 10 enqueue). Wraps <code>theme.json</code>'s inline global styles in <code>@layer wordpress { ... }</code> so they also lose to <code>@layer base</code> and <code>@layer theme</code>.</li>
 </ul>
 
-<h2>Share the Love</h2>
-<p>WordPress has no multi-million dollar marketing campaign or celebrity sponsors, but we do have something even better&#8212;you. If you enjoy WordPress please consider telling a friend, setting it up for someone less knowledgeable than yourself, or writing the author of a media article that overlooks us.</p>
+<h3>Block editor extensions</h3>
 
-<p>WordPress is the official continuation of b2/caf&#233;log, which came from Michel V. The work has been continued by the <a href="https://wordpress.org/about/">WordPress developers</a>. If you would like to support WordPress, please consider <a href="https://wordpress.org/donate/">donating</a>.</p>
+<p>Two custom block editor controls are registered via JavaScript (no JSX/build step — uses <code>wp.element.createElement</code> and WordPress globals directly).</p>
 
-<h2>License</h2>
-<p>WordPress is free software, and is released under the terms of the <abbr>GPL</abbr> (GNU General Public License) version 2 or (at your option) any later version. See <a href="license.txt">license.txt</a>.</p>
+<h4>Mix Blend Mode — <code>assets/js/editor/mix-blend-mode.js</code></h4>
+<p>Adds a <strong>Mix Blend Mode</strong> SelectControl to the Inspector sidebar for every block. The chosen value is stored as a <code>mixBlendMode</code> block attribute and applied to the block's wrapper element in both the editor preview and the frontend via the <code>render_block</code> PHP filter (<code>augusta_air_apply_mix_blend_mode()</code>). The PHP function validates against an explicit allowlist of all 18 CSS blend mode values before injecting any inline style.</p>
 
+<h4>Text Shadow — <code>assets/js/editor/text-shadow.js</code></h4>
+<p>Adds a <strong>Text Shadow</strong> panel to the Inspector sidebar, but only for <code>core/heading</code> blocks. Controls: a ColorPicker (with alpha), and three RangeControls for X offset, Y offset, and blur radius. Values are stored as <code>textShadowX</code>, <code>textShadowY</code>, <code>textShadowBlur</code>, and <code>textShadowColor</code> block attributes. Applied on the frontend via the <code>render_block_core/heading</code> PHP filter (<code>augusta_air_apply_text_shadow()</code>). The PHP function sanitizes the color value and rejects any string containing <code>; &lt; &gt; { }</code> before injecting inline style.</p>
+
+<h3>SVG media support</h3>
+<ul>
+	<li><code>augusta_air_allow_svg()</code> — adds <code>image/svg+xml</code> to WordPress's allowed upload MIME types.</li>
+	<li><code>augusta_air_fix_svg_filetype()</code> — fixes WordPress's MIME sniffing for SVG files, which would otherwise block the upload.</li>
+	<li><code>augusta_air_svg_media_thumbnails()</code> — injects a small admin CSS rule so SVG thumbnails display correctly in the media library.</li>
+</ul>
+
+<!-- ─────────────────────────────────────────── THEME STRUCTURE -->
+<h2>Theme File Structure</h2>
+
+<pre><code>augusta-air/
+├── assets/
+│   └── js/
+│       ├── header-scroll.js          # Scroll-triggered header class toggle
+│       └── editor/
+│           ├── mix-blend-mode.js     # Block editor: mix-blend-mode control
+│           └── text-shadow.js        # Block editor: text-shadow control (headings only)
+├── parts/                            # FSE template parts (header, footer, etc.)
+├── patterns/                         # Block patterns (.php)
+├── templates/                        # FSE page templates (.html)
+├── scss/
+│   ├── style.scss                    # Entry point — do not skip @use order
+│   ├── _variables.scss
+│   ├── _layers.scss
+│   ├── _reset.scss
+│   ├── _base.scss
+│   └── _wp-overrides.scss
+├── style.css                         # Compiled output — do not edit directly
+├── theme.json                        # Design tokens, layout, typography
+├── functions.php
+├── postcss.config.js                 # Registers Autoprefixer for PostCSS
+├── package.json
+└── bs-config.js                      # BrowserSync proxy config</code></pre>
+
+<!-- ─────────────────────────────────────────── DEPLOYMENT -->
+<h2>Deployment Notes</h2>
+
+<ul>
+	<li>Run <code>npm run build</code> before deploying. The <code>dev</code> script produces an expanded, source-mapped CSS file not suitable for production.</li>
+	<li>The <code>lighthouse-report.*</code> files generated by <code>npm run audit</code> are local only — do not deploy them.</li>
+	<li>Best Practices and HTTPS warnings in Lighthouse are artifacts of the Local dev environment and will resolve on a live host with SSL.</li>
+	<li>Google Fonts are loaded from an external URL. If the production host requires a CSP, add <code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code> to the allowed origins.</li>
+</ul>
+
+</div>
 </body>
 </html>
